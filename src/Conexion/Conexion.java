@@ -9,5 +9,5 @@ package Conexion;
  * @author bryan
  */
 public class Conexion {
-    
+     private String conexion;
 }
