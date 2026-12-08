@@ -32,10 +32,10 @@ public class MenuPrincipal extends javax.swing.JFrame {
         lblBanco = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         bntClientes = new javax.swing.JButton();
-        bntPrincipal1 = new javax.swing.JButton();
-        bntClientes1 = new javax.swing.JButton();
-        bntPrincipal2 = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        bntCuentas = new javax.swing.JButton();
+        bntOperaciones = new javax.swing.JButton();
+        bntHistorial = new javax.swing.JButton();
+        lbldescripcion = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -54,20 +54,20 @@ public class MenuPrincipal extends javax.swing.JFrame {
         bntClientes.setToolTipText("");
         bntClientes.addActionListener(this::bntClientesActionPerformed);
 
-        bntPrincipal1.setBackground(new java.awt.Color(0, 51, 51));
-        bntPrincipal1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        bntPrincipal1.setText("Cuentas");
-        bntPrincipal1.addActionListener(this::bntPrincipal1ActionPerformed);
+        bntCuentas.setBackground(new java.awt.Color(0, 51, 51));
+        bntCuentas.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        bntCuentas.setText("Cuentas");
+        bntCuentas.addActionListener(this::bntCuentasActionPerformed);
 
-        bntClientes1.setBackground(new java.awt.Color(0, 51, 51));
-        bntClientes1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        bntClientes1.setText("Clientes");
-        bntClientes1.addActionListener(this::bntClientes1ActionPerformed);
+        bntOperaciones.setBackground(new java.awt.Color(0, 51, 51));
+        bntOperaciones.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        bntOperaciones.setText("Operaciones");
+        bntOperaciones.addActionListener(this::bntOperacionesActionPerformed);
 
-        bntPrincipal2.setBackground(new java.awt.Color(0, 51, 51));
-        bntPrincipal2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        bntPrincipal2.setText("Cuentas");
-        bntPrincipal2.addActionListener(this::bntPrincipal2ActionPerformed);
+        bntHistorial.setBackground(new java.awt.Color(0, 51, 51));
+        bntHistorial.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        bntHistorial.setText("Historial");
+        bntHistorial.addActionListener(this::bntHistorialActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -79,12 +79,12 @@ public class MenuPrincipal extends javax.swing.JFrame {
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addComponent(bntClientes, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(bntPrincipal1, javax.swing.GroupLayout.PREFERRED_SIZE, 276, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(bntCuentas, javax.swing.GroupLayout.PREFERRED_SIZE, 276, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(bntClientes1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(bntOperaciones, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(bntPrincipal2, javax.swing.GroupLayout.PREFERRED_SIZE, 276, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(bntHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 276, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
@@ -92,16 +92,16 @@ public class MenuPrincipal extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(bntPrincipal1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(bntCuentas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(bntClientes, javax.swing.GroupLayout.DEFAULT_SIZE, 145, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(bntPrincipal2, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(bntClientes1, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(bntHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bntOperaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 34, Short.MAX_VALUE))
         );
 
-        jLabel1.setText("Sistema de Gestión Bancaria / Banco Digital");
+        lbldescripcion.setText("Sistema de Gestión Bancaria / Banco Digital");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -112,7 +112,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(172, 172, 172)
-                        .addComponent(jLabel1))
+                        .addComponent(lbldescripcion))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(235, 235, 235)
                         .addComponent(lblBanco)))
@@ -124,7 +124,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 .addGap(12, 12, 12)
                 .addComponent(lblBanco)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel1)
+                .addComponent(lbldescripcion)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -148,17 +148,17 @@ public class MenuPrincipal extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_bntClientesActionPerformed
 
-    private void bntPrincipal1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntPrincipal1ActionPerformed
+    private void bntCuentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntCuentasActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_bntPrincipal1ActionPerformed
+    }//GEN-LAST:event_bntCuentasActionPerformed
 
-    private void bntClientes1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntClientes1ActionPerformed
+    private void bntOperacionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntOperacionesActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_bntClientes1ActionPerformed
+    }//GEN-LAST:event_bntOperacionesActionPerformed
 
-    private void bntPrincipal2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntPrincipal2ActionPerformed
+    private void bntHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntHistorialActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_bntPrincipal2ActionPerformed
+    }//GEN-LAST:event_bntHistorialActionPerformed
 
     /**
      * @param args the command line arguments
@@ -187,12 +187,12 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton bntClientes;
-    private javax.swing.JButton bntClientes1;
-    private javax.swing.JButton bntPrincipal1;
-    private javax.swing.JButton bntPrincipal2;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton bntCuentas;
+    private javax.swing.JButton bntHistorial;
+    private javax.swing.JButton bntOperaciones;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JLabel lblBanco;
+    private javax.swing.JLabel lbldescripcion;
     // End of variables declaration//GEN-END:variables
 }
