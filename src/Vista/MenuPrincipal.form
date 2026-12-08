@@ -79,6 +79,9 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="lblBanco">
           <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+            </Property>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="24" style="1"/>
             </Property>
@@ -207,6 +210,9 @@
         </Container>
         <Component class="javax.swing.JLabel" name="lbldescripcion">
           <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Sistema de Gesti&#xf3;n Bancaria / Banco Digital"/>
           </Properties>
         </Component>

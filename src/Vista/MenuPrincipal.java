@@ -42,6 +42,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(0, 51, 51));
         jPanel1.setForeground(new java.awt.Color(0, 51, 51));
 
+        lblBanco.setBackground(new java.awt.Color(255, 255, 255));
         lblBanco.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblBanco.setText("Banco NB");
 
@@ -101,6 +102,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 .addGap(0, 34, Short.MAX_VALUE))
         );
 
+        lbldescripcion.setBackground(new java.awt.Color(255, 255, 255));
         lbldescripcion.setText("Sistema de Gestión Bancaria / Banco Digital");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
