@@ -175,6 +175,23 @@ tblCuentas.getTableHeader().setDefaultRenderer(enc);
         // TODO add your handling code here:
     }//GEN-LAST:event_btnCrearActionPerformed
 
+    
+public javax.swing.JButton getBtnCrear() {
+    return btnCrear;
+}
+
+public javax.swing.JButton getBtnCerrar() {
+    return btnCerrar;
+}
+
+public javax.swing.JComboBox<String> getCmbClientes() {
+    return cmbClientes;
+}
+
+public javax.swing.JTable getTblCuentas() {
+    return tblCuentas;
+}
+
     /**
      * @param args the command line arguments
      */

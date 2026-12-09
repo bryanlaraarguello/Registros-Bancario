@@ -162,6 +162,23 @@ public class MenuPrincipal extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_bntHistorialActionPerformed
 
+    
+public javax.swing.JButton getBtnClientes() {
+    return bntClientes;
+}
+
+public javax.swing.JButton getBtnCuentas() {
+    return bntCuentas;
+}
+
+public javax.swing.JButton getBtnOperaciones() {
+    return bntOperaciones;
+}
+
+public javax.swing.JButton getBtnHistorial() {
+    return bntHistorial;
+}
+
     /**
      * @param args the command line arguments
      */

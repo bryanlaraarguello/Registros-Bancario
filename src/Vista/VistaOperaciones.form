@@ -99,11 +99,9 @@
                           <Component id="btnCerrar" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="lblCuentaDestino" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="lblMonto" alignment="0" max="32767" attributes="0"/>
-                              <Component id="txtMonto" alignment="0" max="32767" attributes="0"/>
-                          </Group>
+                          <Component id="lblCuentaDestino" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblMonto" alignment="0" max="32767" attributes="0"/>
+                          <Component id="txtMonto" alignment="0" max="32767" attributes="0"/>
                           <Component id="cmbCuentaOrigen" alignment="1" max="32767" attributes="0"/>
                           <Group type="103" alignment="1" groupAlignment="0" attributes="0">
                               <Component id="lblTipoOperacion" alignment="0" min="-2" max="-2" attributes="0"/>
