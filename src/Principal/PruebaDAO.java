@@ -28,7 +28,6 @@ public class PruebaDAO {
             CuentaDAO cuentaDAO = new CuentaDAO();
             MovimientoDAO movimientoDAO = new MovimientoDAO();
 
-            // PROBAR CLIENTES
             System.out.println("=== CLIENTES ===");
 
             List<Cliente> clientes = clienteDAO.listar();
@@ -39,8 +38,7 @@ public class PruebaDAO {
                     + cliente.getNombre()
                 );
             }
-
-            // PROBAR CUENTAS
+            
             System.out.println("\n=== CUENTAS ===");
 
             List<Cuenta> cuentas = cuentaDAO.listar();
@@ -53,8 +51,7 @@ public class PruebaDAO {
                     + cuenta.getSaldo()
                 );
             }
-
-            // PROBAR HISTORIAL
+            
             System.out.println("\n=== MOVIMIENTOS ===");
 
             List<Object[]> movimientos =

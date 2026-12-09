@@ -12,7 +12,6 @@ import java.util.List;
  * @author bryan
  */
 public class MovimientoDAO {
-     // REGISTRAR MOVIMIENTO CON PROCEDIMIENTO ALMACENADO
     public void registrarMovimiento(
             Movimiento movimiento) throws SQLException {
 
@@ -23,7 +22,6 @@ public class MovimientoDAO {
         }
     }
 
-    // VERSIÓN PARA UTILIZAR DENTRO DE UNA TRANSACCIÓN
     public void registrarMovimiento(
             Connection con, Movimiento movimiento)
             throws SQLException {
@@ -38,8 +36,6 @@ public class MovimientoDAO {
             } else {
                 cs.setInt(1, movimiento.getCuentaOrigen());
             }
-
-            // Cuenta de destino: puede ser NULL.
             if (movimiento.getCuentaDestino() == null) {
                 cs.setNull(2, Types.INTEGER);
             } else {
@@ -54,8 +50,6 @@ public class MovimientoDAO {
             cs.execute();
         }
     }
-
-    // CONSULTAR HISTORIAL COMPLETO
     public List<Object[]> listarHistorial()
             throws SQLException {
 
@@ -104,7 +98,6 @@ public class MovimientoDAO {
         return lista;
     }
 
-    // CONSULTAR MOVIMIENTOS DE UNA CUENTA
     public List<Object[]> listarPorCuenta(int idCuenta)
             throws SQLException {
 

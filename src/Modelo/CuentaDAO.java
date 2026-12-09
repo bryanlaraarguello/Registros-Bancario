@@ -13,7 +13,6 @@ import java.util.List;
  * @author bryan
  */
 public class CuentaDAO {
-    // CREAR CUENTA UTILIZANDO PROCEDIMIENTO ALMACENADO
     public int crearCuenta(int idCliente) throws SQLException {
 
         try (Connection con =
@@ -39,7 +38,6 @@ public class CuentaDAO {
         }
     }
 
-    // LISTAR CUENTAS
     public List<Cuenta> listar() throws SQLException {
 
         List<Cuenta> lista = new ArrayList<>();
@@ -64,7 +62,6 @@ public class CuentaDAO {
         return lista;
     }
 
-    // BUSCAR CUENTA
     public Cuenta buscarPorId(int idCuenta)
             throws SQLException {
 
@@ -100,7 +97,6 @@ public class CuentaDAO {
         return null;
     }
 
-    // BLOQUEAR CUENTA PARA OPERACIONES BANCARIAS
     public Cuenta buscarPorIdBloqueando(
             Connection con, int idCuenta) throws SQLException {
 
@@ -127,7 +123,6 @@ public class CuentaDAO {
         return null;
     }
 
-    // ACTUALIZAR SALDO
     public boolean actualizarSaldo(
             Connection con, int idCuenta, BigDecimal nuevoSaldo)
             throws SQLException {
@@ -148,7 +143,6 @@ public class CuentaDAO {
         }
     }
 
-      // CERRAR CUENTA
     public boolean cerrarCuenta(int idCuenta)
             throws SQLException {
 
@@ -170,7 +164,6 @@ public class CuentaDAO {
         }
     }
 
-    // CONVERTIR RESULTADO SQL A OBJETO CUENTA
     private Cuenta mapearCuenta(ResultSet rs)
             throws SQLException {
 

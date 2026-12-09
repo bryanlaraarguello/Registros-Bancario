@@ -12,7 +12,6 @@ import java.util.List;
  * @author bryan
  */
 public class ClienteDAO {
-     // REGISTRAR CLIENTE
     public boolean insertar(Cliente cliente) throws SQLException {
 
         String sql = """
@@ -34,7 +33,6 @@ public class ClienteDAO {
         }
     }
 
-    // LISTAR CLIENTES
     public List<Cliente> listar() throws SQLException {
 
         List<Cliente> lista = new ArrayList<>();
@@ -68,7 +66,6 @@ public class ClienteDAO {
         return lista;
     }
 
-    // BUSCAR CLIENTE POR ID
     public Cliente buscarPorId(int idCliente)
             throws SQLException {
 
@@ -102,7 +99,6 @@ public class ClienteDAO {
         return null;
     }
 
-    // ACTUALIZAR CLIENTE
     public boolean actualizar(Cliente cliente)
             throws SQLException {
 
@@ -129,7 +125,6 @@ public class ClienteDAO {
         }
     }
 
-    // ELIMINAR CLIENTE
     public boolean eliminar(int idCliente)
             throws SQLException {
 
