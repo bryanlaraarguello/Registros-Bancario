@@ -51,8 +51,9 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
         lblMonto = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblOperaciones = new javax.swing.JTable();
-        btnCerrar1 = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
         bntIniciarProcesamiento = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -156,15 +157,19 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
         });
         jScrollPane2.setViewportView(tblOperaciones);
 
-        btnCerrar1.setBackground(new java.awt.Color(0, 51, 51));
-        btnCerrar1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnCerrar1.setText("Eliminar Solicitud");
-        btnCerrar1.addActionListener(this::btnCerrar1ActionPerformed);
+        btnEliminar.setBackground(new java.awt.Color(0, 51, 51));
+        btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnEliminar.setText("Eliminar Solicitud");
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
         bntIniciarProcesamiento.setBackground(new java.awt.Color(0, 51, 51));
         bntIniciarProcesamiento.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         bntIniciarProcesamiento.setText("Iniciar Procesamiento");
         bntIniciarProcesamiento.addActionListener(this::bntIniciarProcesamientoActionPerformed);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 51, 51));
+        jLabel1.setText("Procesamiento de Solicitudes");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -196,17 +201,24 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(bntIniciarProcesamiento)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnCerrar1, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addComponent(bntIniciarProcesamiento)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(283, 283, 283))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblTipoOperacion)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTipoOperacion)
+                    .addComponent(jLabel1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -232,7 +244,7 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
                     .addComponent(btnCrear, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(bntIniciarProcesamiento, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCerrar1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -274,9 +286,9 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
         // TODO add your handling code here:
     }//GEN-LAST:event_txtMontoActionPerformed
 
-    private void btnCerrar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrar1ActionPerformed
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnCerrar1ActionPerformed
+    }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void bntIniciarProcesamientoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntIniciarProcesamientoActionPerformed
         // TODO add your handling code here:
@@ -310,11 +322,12 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton bntIniciarProcesamiento;
     private javax.swing.JButton btnCerrar;
-    private javax.swing.JButton btnCerrar1;
     private javax.swing.JButton btnCrear;
+    private javax.swing.JButton btnEliminar;
     private javax.swing.JComboBox<String> cmbCuentaDestino;
     private javax.swing.JComboBox<String> cmbCuentaOrigen;
     private javax.swing.ButtonGroup grupoTipo;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;
