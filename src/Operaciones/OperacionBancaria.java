@@ -5,6 +5,7 @@
 package Operaciones;
 import Modelo.Solicitud;
 import java.sql.SQLException;
+import org.mariadb.jdbc.Connection;
 
 /**
  *
@@ -12,6 +13,8 @@ import java.sql.SQLException;
  */
 public interface OperacionBancaria {
      ResultadoOperacion ejecutar(
-            Solicitud solicitud
+            Connection con,
+            Solicitud solicitud,
+            boolean simularError
     ) throws SQLException;
 }
