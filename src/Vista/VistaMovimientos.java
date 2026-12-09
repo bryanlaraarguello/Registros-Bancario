@@ -23,6 +23,12 @@ enc.setForeground(java.awt.Color.WHITE);
 enc.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
 tblMovimientos.getTableHeader().setDefaultRenderer(enc);
     }
+    
+    
+public javax.swing.JTable getTblMovimientos() {
+    return tblMovimientos;
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.

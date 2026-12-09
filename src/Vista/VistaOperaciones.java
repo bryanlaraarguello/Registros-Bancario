@@ -183,10 +183,9 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
                         .addGap(81, 81, 81)
                         .addComponent(btnCerrar))
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lblCuentaDestino)
-                            .addComponent(lblMonto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtMonto))
+                        .addComponent(lblCuentaDestino)
+                        .addComponent(lblMonto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(txtMonto)
                         .addComponent(cmbCuentaOrigen, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblTipoOperacion)
@@ -293,6 +292,51 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
     private void bntIniciarProcesamientoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntIniciarProcesamientoActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_bntIniciarProcesamientoActionPerformed
+
+    
+public javax.swing.JButton getBtnEjecutar() {
+    return btnCrear;
+}
+
+public javax.swing.JButton getBtnAgregarSolicitud() {
+    return btnCerrar;
+}
+
+public javax.swing.JButton getBtnEliminarSolicitud() {
+    return btnEliminar;
+}
+
+public javax.swing.JButton getBtnIniciarProcesamiento() {
+    return bntIniciarProcesamiento;
+}
+
+public javax.swing.JTable getTblOperaciones() {
+    return tblOperaciones;
+}
+
+public javax.swing.JComboBox<String> getCmbCuentaOrigen() {
+    return cmbCuentaOrigen;
+}
+
+public javax.swing.JComboBox<String> getCmbCuentaDestino() {
+    return cmbCuentaDestino;
+}
+
+public javax.swing.JTextField getTxtMonto() {
+    return txtMonto;
+}
+
+public javax.swing.JToggleButton getTglDeposito() {
+    return tglDeposito;
+}
+
+public javax.swing.JToggleButton getTglRetiro() {
+    return tglRetiro;
+}
+
+public javax.swing.JToggleButton getTglTransferencia() {
+    return tglTransferencia;
+}
 
     /**
      * @param args the command line arguments

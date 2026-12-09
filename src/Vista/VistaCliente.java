@@ -275,6 +275,44 @@ tblClientes.getTableHeader().setDefaultRenderer(enc);
         
     }//GEN-LAST:event_btnRegistrarActionPerformed
 
+    
+    
+public javax.swing.JButton getBtnRegistrar() {
+    return btnRegistrar;
+}
+
+public javax.swing.JButton getBtnModificar() {
+    return btnModificar;
+}
+
+public javax.swing.JButton getBtnEliminar() {
+    return btnEliminar;
+}
+
+public javax.swing.JButton getBtnLimpiar() {
+    return btnLimpiar;
+}
+
+public javax.swing.JTable getTblClientes() {
+    return tblClientes;
+}
+
+public javax.swing.JTextField getTxtIdentificacion() {
+    return txtIdentificacion;
+}
+
+public javax.swing.JTextField getTxtNombre() {
+    return txtINombre;
+}
+
+public javax.swing.JTextField getTxtTelefono() {
+    return txtTelefono;
+}
+
+public javax.swing.JTextField getTxtCorreo() {
+    return txtCorreo;
+}
+
     /**
      * @param args the command line arguments
      */

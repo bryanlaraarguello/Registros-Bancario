@@ -6,6 +6,9 @@ package Principal;
 import Conexion.ConexionBD;
 import java.sql.Connection;
 import java.sql.SQLException;
+import Controlador.ControladorMenu;
+import Vista.MenuPrincipal;
+import javax.swing.SwingUtilities;
 /**
  *
  * @author bryan
@@ -16,20 +19,15 @@ public class Principal {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-          try (Connection conexion =
-                ConexionBD.getInstancia().getConnection()) {
+          SwingUtilities.invokeLater(() -> {
 
-            System.out.println("Conexion exitosa.");
-            System.out.println(
-                    "Base de datos: " + conexion.getCatalog()
-            );
+            MenuPrincipal menu = new MenuPrincipal();
 
-        } catch (SQLException e) {
+            new ControladorMenu(menu);
 
-            System.out.println(
-                    "Error: " + e.getMessage()
-            );
-        }
+            menu.setLocationRelativeTo(null);
+            menu.setVisible(true);
+        });
     }
     }
     
