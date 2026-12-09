@@ -5,16 +5,19 @@
 package Controlador;
 import Modelo.MovimientoDAO;
 import Vista.VistaMovimientos;
-
+import java.awt.Cursor;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.sql.SQLException;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author bryan
  */
 public class ControladorHistorial {
+    
     private final VistaMovimientos vista;
     private final MovimientoDAO movimientoDAO;
 
@@ -23,23 +26,93 @@ public class ControladorHistorial {
         this.vista = vista;
         this.movimientoDAO = new MovimientoDAO();
 
+        configurarEventos();
         cargarHistorial();
     }
 
-    public void cargarHistorial() {
+    private void configurarEventos() {
+
+        vista.getLblFiltrar().setCursor(
+                Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+        );
+
+        vista.getLblFiltrar().setToolTipText(
+                "Haga clic para filtrar por ID de cuenta. Use 0 para mostrar todo."
+        );
+
+        vista.getLblFiltrar().addMouseListener(new MouseAdapter() {
+
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                solicitarFiltro();
+            }
+        });
+    }
+
+    private void solicitarFiltro() {
+
+        String entrada = JOptionPane.showInputDialog(
+                vista,
+                "Ingrese el ID de la cuenta.\n"
+                + "Digite 0 para mostrar todos los movimientos:",
+                "Filtrar historial",
+                JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (entrada == null) {
+            return;
+        }
 
         try {
-            List<Object[]> movimientos =
-                    movimientoDAO.listarHistorial();
+
+            int idCuenta = Integer.parseInt(entrada.trim());
+
+            if (idCuenta < 0) {
+                throw new NumberFormatException();
+            }
+
+            if (idCuenta == 0) {
+                cargarHistorial();
+            } else {
+                cargarPorCuenta(idCuenta);
+            }
+
+        } catch (NumberFormatException ex) {
+
+            JOptionPane.showMessageDialog(
+                    vista,
+                    "Ingrese un ID de cuenta entero y válido.",
+                    "Filtro inválido",
+                    JOptionPane.WARNING_MESSAGE
+            );
+        }
+    }
+
+    public void cargarHistorial() {
+        cargarTabla(false, 0);
+    }
+
+    private void cargarPorCuenta(int idCuenta) {
+        cargarTabla(true, idCuenta);
+    }
+
+    private void cargarTabla(boolean filtrar, int idCuenta) {
+
+        try {
+
+            List<Object[]> movimientos = filtrar
+                    ? movimientoDAO.listarPorCuenta(idCuenta)
+                    : movimientoDAO.listarHistorial();
 
             DefaultTableModel modelo = new DefaultTableModel(
-                new String[]{
-                    "ID", "Fecha", "Tipo", "Origen",
-                    "Destino", "Monto", "Estado", "Detalle"
-                }, 0
-            ) {
+                    new String[]{
+                        "ID", "Fecha", "Tipo", "Origen",
+                        "Destino", "Monto", "Estado", "Detalle"
+                    }, 0) {
+
                 @Override
-                public boolean isCellEditable(int fila, int columna) {
+                public boolean isCellEditable(
+                        int fila, int columna) {
                     return false;
                 }
             };
@@ -50,13 +123,21 @@ public class ControladorHistorial {
 
             vista.getTblMovimientos().setModel(modelo);
 
-        } catch (SQLException e) {
+            vista.getLblFiltrar().setText(
+                    filtrar
+                    ? "Filtrando cuenta ID " + idCuenta
+                    + " (clic para cambiar)"
+                    : "Filtrar por ID de cuenta (clic para filtrar)"
+            );
+
+        } catch (SQLException ex) {
 
             JOptionPane.showMessageDialog(
-                vista,
-                "No se pudo cargar el historial: " + e.getMessage(),
-                "Error",
-                JOptionPane.ERROR_MESSAGE
+                    vista,
+                    "No se pudo cargar el historial: "
+                    + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
             );
         }
     }

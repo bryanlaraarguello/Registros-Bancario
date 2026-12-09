@@ -55,11 +55,13 @@ tblCuentas.getTableHeader().setDefaultRenderer(enc);
 
         btnCrear.setBackground(new java.awt.Color(0, 51, 51));
         btnCrear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCrear.setForeground(new java.awt.Color(255, 255, 255));
         btnCrear.setText("Crear Cuenta");
         btnCrear.addActionListener(this::btnCrearActionPerformed);
 
         btnCerrar.setBackground(new java.awt.Color(0, 51, 51));
         btnCerrar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCerrar.setForeground(new java.awt.Color(255, 255, 255));
         btnCerrar.setText("Cerrar Cuenta");
         btnCerrar.addActionListener(this::btnCerrarActionPerformed);
 
@@ -83,6 +85,7 @@ tblCuentas.getTableHeader().setDefaultRenderer(enc);
         lblBuscar.setText("Buscar por Identificación o Nombre:");
 
         cmbClientes.setBackground(new java.awt.Color(0, 51, 51));
+        cmbClientes.setForeground(new java.awt.Color(255, 255, 255));
         cmbClientes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " " }));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -130,6 +133,7 @@ tblCuentas.getTableHeader().setDefaultRenderer(enc);
         jPanel2.setBackground(new java.awt.Color(0, 51, 51));
 
         lblGestionCuentas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblGestionCuentas.setForeground(new java.awt.Color(255, 255, 255));
         lblGestionCuentas.setText("Gestión Cuentas");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);

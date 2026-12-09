@@ -17,6 +17,9 @@ public class VistaMovimientos extends javax.swing.JFrame {
      */
     public VistaMovimientos() {
         initComponents();
+        lblFiltrar.setText(
+    "Filtrar por ID de cuenta (clic para filtrar)"
+);
                     javax.swing.table.DefaultTableCellRenderer enc = new javax.swing.table.DefaultTableCellRenderer();
 enc.setBackground(tblMovimientos.getBackground());
 enc.setForeground(java.awt.Color.WHITE);
@@ -29,6 +32,9 @@ public javax.swing.JTable getTblMovimientos() {
     return tblMovimientos;
 }
 
+public javax.swing.JLabel getLblFiltrar() {
+    return lblFiltrar;
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -51,6 +57,7 @@ public javax.swing.JTable getTblMovimientos() {
         jPanel2.setBackground(new java.awt.Color(0, 51, 51));
 
         lblMovimientos.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblMovimientos.setForeground(new java.awt.Color(255, 255, 255));
         lblMovimientos.setText("Historial de Movimientos");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -74,6 +81,7 @@ public javax.swing.JTable getTblMovimientos() {
 
         tblMovimientos.setBackground(new java.awt.Color(0, 51, 51));
         tblMovimientos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        tblMovimientos.setForeground(new java.awt.Color(255, 255, 255));
         tblMovimientos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},

@@ -3,40 +3,44 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Controlador;
+
 import Vista.MenuPrincipal;
 import Vista.VistaCliente;
 import Vista.VistaCuentas;
 import Vista.VistaMovimientos;
 import Vista.VistaOperaciones;
-/**
- *
- * @author bryan
- */
+
 public class ControladorMenu {
-     private final MenuPrincipal vista;
+
+    private final MenuPrincipal vista;
 
     public ControladorMenu(MenuPrincipal vista) {
-
         this.vista = vista;
-
         configurarEventos();
     }
 
     private void configurarEventos() {
 
-        vista.getBtnClientes().addActionListener(e -> abrirClientes());
+    vista.getBtnClientes().addActionListener(
+            e -> abrirClientes());
 
-        vista.getBtnCuentas().addActionListener(e -> abrirCuentas());
+    vista.getBtnCuentas().addActionListener(
+            e -> abrirCuentas());
 
-        vista.getBtnOperaciones().addActionListener(e -> abrirOperaciones());
+    vista.getBtnOperaciones().addActionListener(
+            e -> abrirOperaciones());
 
-        vista.getBtnHistorial().addActionListener(e -> abrirHistorial());
-    }
+    vista.getBtnHistorial().addActionListener(
+            e -> abrirHistorial());
+}
 
     private void abrirClientes() {
 
         VistaCliente ventana = new VistaCliente();
         new ControladorCliente(ventana);
+
+        ventana.setDefaultCloseOperation(
+                javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         ventana.setLocationRelativeTo(vista);
         ventana.setVisible(true);
@@ -47,6 +51,9 @@ public class ControladorMenu {
         VistaCuentas ventana = new VistaCuentas();
         new ControladorCuenta(ventana);
 
+        ventana.setDefaultCloseOperation(
+                javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
         ventana.setLocationRelativeTo(vista);
         ventana.setVisible(true);
     }
@@ -54,6 +61,10 @@ public class ControladorMenu {
     private void abrirOperaciones() {
 
         VistaOperaciones ventana = new VistaOperaciones();
+        new ControladorOperacion(ventana);
+
+        ventana.setDefaultCloseOperation(
+                javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         ventana.setLocationRelativeTo(vista);
         ventana.setVisible(true);
@@ -63,6 +74,9 @@ public class ControladorMenu {
 
         VistaMovimientos ventana = new VistaMovimientos();
         new ControladorHistorial(ventana);
+
+        ventana.setDefaultCloseOperation(
+                javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         ventana.setLocationRelativeTo(vista);
         ventana.setVisible(true);

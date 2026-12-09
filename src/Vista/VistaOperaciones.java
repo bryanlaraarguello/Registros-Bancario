@@ -4,6 +4,8 @@
  */
 package Vista;
 
+import Modelo.CuentaItem;
+
 /**
  *
  * @author nicol
@@ -17,11 +19,16 @@ public class VistaOperaciones extends javax.swing.JFrame {
      */
     public VistaOperaciones() {
         initComponents();
+        grupoTipo.add(tglDeposito);
+    grupoTipo.add(tglRetiro);
+    grupoTipo.add(tglTransferencia);
+
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
             javax.swing.table.DefaultTableCellRenderer enc = new javax.swing.table.DefaultTableCellRenderer();
-enc.setBackground(tblOperaciones.getBackground());
-enc.setForeground(java.awt.Color.WHITE);
-enc.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
-tblOperaciones.getTableHeader().setDefaultRenderer(enc);
+    enc.setBackground(tblOperaciones.getBackground());
+    enc.setForeground(java.awt.Color.WHITE);
+    enc.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+    tblOperaciones.getTableHeader().setDefaultRenderer(enc);
     }
 
     /**
@@ -60,6 +67,7 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
         jPanel2.setBackground(new java.awt.Color(0, 51, 51));
 
         lblGestionCuentas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblGestionCuentas.setForeground(new java.awt.Color(255, 255, 255));
         lblGestionCuentas.setText("Operaciones Bancarias");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -88,11 +96,13 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
 
         btnCrear.setBackground(new java.awt.Color(0, 51, 51));
         btnCrear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCrear.setForeground(new java.awt.Color(255, 255, 255));
         btnCrear.setText("Ejecutar Operación");
         btnCrear.addActionListener(this::btnCrearActionPerformed);
 
         btnCerrar.setBackground(new java.awt.Color(0, 51, 51));
         btnCerrar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCerrar.setForeground(new java.awt.Color(255, 255, 255));
         btnCerrar.setText("Agregar Solicitud");
         btnCerrar.addActionListener(this::btnCerrarActionPerformed);
 
@@ -102,21 +112,26 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
 
         tglDeposito.setBackground(new java.awt.Color(0, 51, 51));
         tglDeposito.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        tglDeposito.setForeground(new java.awt.Color(255, 255, 255));
         tglDeposito.setText("Depósito");
         tglDeposito.addActionListener(this::tglDepositoActionPerformed);
 
         tglTransferencia.setBackground(new java.awt.Color(0, 51, 51));
         tglTransferencia.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        tglTransferencia.setForeground(new java.awt.Color(255, 255, 255));
         tglTransferencia.setText("Transferencia");
 
         tglRetiro.setBackground(new java.awt.Color(0, 51, 51));
         tglRetiro.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        tglRetiro.setForeground(new java.awt.Color(255, 255, 255));
         tglRetiro.setText("Retiro");
         tglRetiro.addActionListener(this::tglRetiroActionPerformed);
 
         cmbCuentaOrigen.setBackground(new java.awt.Color(0, 51, 51));
         cmbCuentaOrigen.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        cmbCuentaOrigen.setForeground(new java.awt.Color(255, 255, 255));
         cmbCuentaOrigen.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", " " }));
+        cmbCuentaOrigen.addActionListener(this::cmbCuentaOrigenActionPerformed);
 
         lblCuentaDestino.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblCuentaDestino.setForeground(new java.awt.Color(0, 51, 51));
@@ -124,9 +139,11 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
 
         cmbCuentaDestino.setBackground(new java.awt.Color(0, 51, 51));
         cmbCuentaDestino.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        cmbCuentaDestino.setForeground(new java.awt.Color(255, 255, 255));
         cmbCuentaDestino.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", " " }));
 
         txtMonto.setBackground(new java.awt.Color(0, 51, 51));
+        txtMonto.setForeground(new java.awt.Color(255, 255, 255));
         txtMonto.setText("$");
         txtMonto.addActionListener(this::txtMontoActionPerformed);
 
@@ -159,11 +176,13 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
 
         btnEliminar.setBackground(new java.awt.Color(0, 51, 51));
         btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setText("Eliminar Solicitud");
         btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
         bntIniciarProcesamiento.setBackground(new java.awt.Color(0, 51, 51));
         bntIniciarProcesamiento.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        bntIniciarProcesamiento.setForeground(new java.awt.Color(255, 255, 255));
         bntIniciarProcesamiento.setText("Iniciar Procesamiento");
         bntIniciarProcesamiento.addActionListener(this::bntIniciarProcesamientoActionPerformed);
 
@@ -293,6 +312,10 @@ tblOperaciones.getTableHeader().setDefaultRenderer(enc);
         // TODO add your handling code here:
     }//GEN-LAST:event_bntIniciarProcesamientoActionPerformed
 
+    private void cmbCuentaOrigenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbCuentaOrigenActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbCuentaOrigenActionPerformed
+
     
 public javax.swing.JButton getBtnEjecutar() {
     return btnCrear;
@@ -314,11 +337,11 @@ public javax.swing.JTable getTblOperaciones() {
     return tblOperaciones;
 }
 
-public javax.swing.JComboBox<String> getCmbCuentaOrigen() {
+public javax.swing.JComboBox<Object> getCmbCuentaOrigen() {
     return cmbCuentaOrigen;
 }
 
-public javax.swing.JComboBox<String> getCmbCuentaDestino() {
+public javax.swing.JComboBox<Object> getCmbCuentaDestino() {
     return cmbCuentaDestino;
 }
 
@@ -368,8 +391,8 @@ public javax.swing.JToggleButton getTglTransferencia() {
     private javax.swing.JButton btnCerrar;
     private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnEliminar;
-    private javax.swing.JComboBox<String> cmbCuentaDestino;
-    private javax.swing.JComboBox<String> cmbCuentaOrigen;
+    private javax.swing.JComboBox<Object> cmbCuentaDestino;
+    private javax.swing.JComboBox<Object> cmbCuentaOrigen;
     private javax.swing.ButtonGroup grupoTipo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;

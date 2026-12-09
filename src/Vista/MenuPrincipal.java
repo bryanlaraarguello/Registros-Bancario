@@ -44,6 +44,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
         lblBanco.setBackground(new java.awt.Color(255, 255, 255));
         lblBanco.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblBanco.setForeground(new java.awt.Color(255, 255, 255));
         lblBanco.setText("Banco NB");
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
@@ -51,22 +52,26 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
         bntClientes.setBackground(new java.awt.Color(0, 51, 51));
         bntClientes.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        bntClientes.setForeground(new java.awt.Color(255, 255, 255));
         bntClientes.setText("Clientes");
         bntClientes.setToolTipText("");
         bntClientes.addActionListener(this::bntClientesActionPerformed);
 
         bntCuentas.setBackground(new java.awt.Color(0, 51, 51));
         bntCuentas.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        bntCuentas.setForeground(new java.awt.Color(255, 255, 255));
         bntCuentas.setText("Cuentas");
         bntCuentas.addActionListener(this::bntCuentasActionPerformed);
 
         bntOperaciones.setBackground(new java.awt.Color(0, 51, 51));
         bntOperaciones.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        bntOperaciones.setForeground(new java.awt.Color(255, 255, 255));
         bntOperaciones.setText("Operaciones");
         bntOperaciones.addActionListener(this::bntOperacionesActionPerformed);
 
         bntHistorial.setBackground(new java.awt.Color(0, 51, 51));
         bntHistorial.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        bntHistorial.setForeground(new java.awt.Color(255, 255, 255));
         bntHistorial.setText("Historial");
         bntHistorial.addActionListener(this::bntHistorialActionPerformed);
 
