@@ -17,6 +17,11 @@ public class VistaMovimientos extends javax.swing.JFrame {
      */
     public VistaMovimientos() {
         initComponents();
+                    javax.swing.table.DefaultTableCellRenderer enc = new javax.swing.table.DefaultTableCellRenderer();
+enc.setBackground(tblMovimientos.getBackground());
+enc.setForeground(java.awt.Color.WHITE);
+enc.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+tblMovimientos.getTableHeader().setDefaultRenderer(enc);
     }
 
     /**
@@ -29,18 +34,18 @@ public class VistaMovimientos extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel2 = new javax.swing.JPanel();
-        lblGestionCuentas = new javax.swing.JLabel();
+        lblMovimientos = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblCuentas = new javax.swing.JTable();
-        lblBuscar = new javax.swing.JLabel();
+        tblMovimientos = new javax.swing.JTable();
+        lblFiltrar = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel2.setBackground(new java.awt.Color(0, 51, 51));
 
-        lblGestionCuentas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblGestionCuentas.setText("Historial de Movimientos");
+        lblMovimientos.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblMovimientos.setText("Historial de Movimientos");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -48,22 +53,22 @@ public class VistaMovimientos extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblGestionCuentas)
+                .addComponent(lblMovimientos)
                 .addGap(207, 207, 207))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(29, Short.MAX_VALUE)
-                .addComponent(lblGestionCuentas)
+                .addComponent(lblMovimientos)
                 .addGap(23, 23, 23))
         );
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblCuentas.setBackground(new java.awt.Color(0, 51, 51));
-        tblCuentas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        tblCuentas.setModel(new javax.swing.table.DefaultTableModel(
+        tblMovimientos.setBackground(new java.awt.Color(0, 51, 51));
+        tblMovimientos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        tblMovimientos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
@@ -74,11 +79,11 @@ public class VistaMovimientos extends javax.swing.JFrame {
                 "Cuenta", "Propietario", "Saldo", "Fecha de Creación", "Estado"
             }
         ));
-        jScrollPane2.setViewportView(tblCuentas);
+        jScrollPane2.setViewportView(tblMovimientos);
 
-        lblBuscar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblBuscar.setForeground(new java.awt.Color(0, 51, 51));
-        lblBuscar.setText("Filtrar por número de cuenta");
+        lblFiltrar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblFiltrar.setForeground(new java.awt.Color(0, 51, 51));
+        lblFiltrar.setText("Filtrar por número de cuenta");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -90,14 +95,14 @@ public class VistaMovimientos extends javax.swing.JFrame {
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblBuscar)
+                .addComponent(lblFiltrar)
                 .addGap(253, 253, 253))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(9, 9, 9)
-                .addComponent(lblBuscar)
+                .addComponent(lblFiltrar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(25, Short.MAX_VALUE))
@@ -150,8 +155,8 @@ public class VistaMovimientos extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JLabel lblBuscar;
-    private javax.swing.JLabel lblGestionCuentas;
-    private javax.swing.JTable tblCuentas;
+    private javax.swing.JLabel lblFiltrar;
+    private javax.swing.JLabel lblMovimientos;
+    private javax.swing.JTable tblMovimientos;
     // End of variables declaration//GEN-END:variables
 }
