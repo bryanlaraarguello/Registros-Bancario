@@ -57,11 +57,8 @@ public class ControladorProcesamiento {
                 }
             }
         }
-
-        // Se asigna una solicitud inicial a cada trabajador.
         Solicitud primera = cola.poll();
         Solicitud segunda = cola.poll();
-
         if (primera == null && segunda == null) {
             ejecutando.set(false);
             return false;
@@ -69,7 +66,6 @@ public class ControladorProcesamiento {
         CountDownLatch preparados = new CountDownLatch(2);
         CountDownLatch inicio = new CountDownLatch(1);
         CountDownLatch finalizados = new CountDownLatch(2);
-
         Thread trabajador1 = crearTrabajador(
                 "Trabajador-1",
                 primera,
@@ -87,28 +83,20 @@ public class ControladorProcesamiento {
         trabajador1.start();
         trabajador2.start();
         Thread coordinador = new Thread(() -> {
-
             try {
                 preparados.await();
                 inicio.countDown();
-
                 finalizados.await();
-
             } catch (InterruptedException ex) {
-
                 Thread.currentThread().interrupt();
-
             } finally {
-
                 ejecutando.set(false);
 
                 if (alFinalizar != null) {
                     alFinalizar.run();
                 }
             }
-
         }, "Coordinador-Procesamiento");
-        coordinador.setDaemon(true);
         coordinador.start();
         return true;
     }
@@ -120,34 +108,25 @@ public class ControladorProcesamiento {
             CountDownLatch finalizados) {
         Thread trabajador = new Thread(() -> {
             preparados.countDown();
-
             try {
                 inicio.await();          
                 if (trabajoInicial != null) {
                     procesarUnaSolicitud(trabajoInicial);
                 }
                 Solicitud siguiente;
-
                 while ((siguiente = cola.poll()) != null) {
                     procesarUnaSolicitud(siguiente);
                 }
-
             } catch (InterruptedException ex) {
 
                 Thread.currentThread().interrupt();
-
             } finally {
 
                 finalizados.countDown();
             }
-
         }, nombre);
-
-        trabajador.setDaemon(true);
-
         return trabajador;
     }
-
     private void procesarUnaSolicitud(Solicitud solicitud) {
 
         solicitud.setEstado(EstadoSolicitud.PROCESANDO);
@@ -155,9 +134,7 @@ public class ControladorProcesamiento {
                 Thread.currentThread().getName()
         );
         solicitud.setResultado("Procesando...");
-
         notificarActualizacion(solicitud);
-
         try {
 
             ResultadoOperacion resultado =
@@ -168,19 +145,15 @@ public class ControladorProcesamiento {
                             solicitud,
                             false
                     );
-
             solicitud.setEstado(
                     resultado.isAplicada()
                     ? EstadoSolicitud.APLICADA
                     : EstadoSolicitud.RECHAZADA
             );
-
             solicitud.setResultado(resultado.getDetalle());
 
         } catch (SQLException | RuntimeException ex) {
-
             solicitud.setEstado(EstadoSolicitud.ERROR);
-
             solicitud.setResultado(
                     ex.getMessage() == null
                     ? "Error durante el procesamiento."
@@ -189,18 +162,15 @@ public class ControladorProcesamiento {
         }
         notificarActualizacion(solicitud);
     }
-
     private void notificarActualizacion(Solicitud solicitud) {
 
         if (alActualizarSolicitud != null) {
             alActualizarSolicitud.accept(solicitud);
         }
     }
-
     public boolean isEjecutando() {
         return ejecutando.get();
     }
-
     public int getCantidadEnCola() {
         return cola.size();
     }

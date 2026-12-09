@@ -132,6 +132,7 @@ tblClientes.getTableHeader().setDefaultRenderer(enc);
 
         tblClientes.setBackground(new java.awt.Color(0, 51, 51));
         tblClientes.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        tblClientes.setForeground(new java.awt.Color(255, 255, 255));
         tblClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},

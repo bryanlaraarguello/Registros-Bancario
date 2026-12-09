@@ -153,6 +153,7 @@ public class VistaOperaciones extends javax.swing.JFrame {
 
         tblOperaciones.setBackground(new java.awt.Color(0, 51, 51));
         tblOperaciones.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        tblOperaciones.setForeground(new java.awt.Color(255, 255, 255));
         tblOperaciones.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null},
