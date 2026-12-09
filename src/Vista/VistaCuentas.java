@@ -17,6 +17,11 @@ public class VistaCuentas extends javax.swing.JFrame {
      */
     public VistaCuentas() {
         initComponents();
+            javax.swing.table.DefaultTableCellRenderer enc = new javax.swing.table.DefaultTableCellRenderer();
+enc.setBackground(tblCuentas.getBackground());
+enc.setForeground(java.awt.Color.WHITE);
+enc.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+tblCuentas.getTableHeader().setDefaultRenderer(enc);
     }
 
     /**
